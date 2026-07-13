@@ -71,7 +71,7 @@ contains
           enddo
        enddo
       ! xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx   
-       !phi1(:,:,:,:) = zero !change as much as you want
+       phi1(:,:,:,:) = zero !this is to start with a zero field
       ! xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
        if ((nclyS1 == 2).and.(xstart(2) == 1)) then
          !! Generate a hot patch on bottom boundary
@@ -100,7 +100,9 @@ contains
                 if (idir_stream == 1) then
                    ux1(i,j,k)=one-y*y
                    uy1(i,j,k)=zero
-                   uz1(i,j,k)=sin(real(i-1,mytype)*dx)+cos(real(k+xstart(3)-2,mytype)*dz)
+! xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                  
+                   uz1(i,j,k)=zero !sin(real(i-1,mytype)*dx)+cos(real(k+xstart(3)-2,mytype)*dz)
+! xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                   
                 else
                    ! TODO: check if ux1 needs sin and cos 
                    uz1(i,j,k)=one-y*y

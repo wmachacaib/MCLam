@@ -24,12 +24,12 @@ yly = 2.              ! Ly (Size of the box in y-direction)
 zlz = 4.              ! Lz (Size of the box in z-direction)
 
 ! Flow parameters
-re  = 4200.           ! nu=1/re (Kinematic Viscosity)
+re  = 100.           ! nu=1/re (Kinematic Viscosity)
 cpg = F               ! if cpg=T, then re is friction Reynolds number
 
 ! Time stepping
 dt = 0.005            ! Time step
-ifirst = 100001            ! First iteration
+ifirst = 1            ! First iteration
 ilast = 200000        ! Last iteration
 
 ! Enable modelling tools
@@ -51,6 +51,9 @@ ncly1 = 2
 nclyn = 2
 nclz1 = 0
 nclzn = 0
+
+! Buoyant
+gravx = -1
 
 /End
 
@@ -91,10 +94,10 @@ nprobes = 3           ! Number of probes
 &Statistics
 !=================
 
-wrotation = 0.12      ! rotation speed to trigger turbulence
-spinup_time = 5000    ! number of time steps with a rotation to trigger turbulence
+wrotation = 0      ! rotation speed to trigger turbulence
+spinup_time = 0    ! number of time steps with a rotation to trigger turbulence
 nstat = 1             ! Size arrays for statistic collection
-initstat = 120000      ! Time steps after which statistics are collected
+initstat = 150000      ! Time steps after which statistics are collected
 
 /End
 
@@ -124,7 +127,9 @@ xyzprobes(3,3) = 3.0    ! Z position of probe 3
 &ScalarParam
 !================
 
-Sc(1) = 0.71           ! Schmidt number
+Sc(1) = 1           ! Schmidt number
+
+ri(1) = 0.025           ! Richarson number (buoyant term)  !Richardson = Rayleight / (Reynold**2 * Prandlt)
 
 nclxS1 = 0
 nclxSn = 0
